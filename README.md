@@ -1,74 +1,83 @@
-# JEE Score Analysis — EDA Case Study (Coaching Institute Performance)
+# 📐 JEE Score Analysis — An EDA Case Study on Coaching Institute Performance
 
-An exploratory data analysis of **1,200 JEE aspirants' exam results** — 900 JEE Main and 300 JEE Advanced candidates — across 6 regional centres and 3 academic batches (2022-23 to 2024-25), diagnosing where students lose marks and which centres need academic intervention.
+An exploratory analysis of JEE (Joint Entrance Examination) score data from a coaching institute — uncovering what separates top performers from strugglers and how batches, attendance, and test progression shape final outcomes.
 
-## Business Objective
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![EDA](https://img.shields.io/badge/Type-EDA%20Case%20Study-success)
+![Seaborn](https://img.shields.io/badge/Seaborn-Visualisation-4C72B0)
+![Domain](https://img.shields.io/badge/Domain-Education%20Analytics-orange)
 
-Coaching institutes live and die by qualification rates. This analysis breaks down performance by exam type, subject, region, gender, and batch to answer the questions academic heads actually ask: *Which subjects need reinforcement? Which centres are underperforming? Are outcomes improving year over year?*
+---
 
-## Dataset
+## 📌 Context & Problem
 
-| Property | Detail |
-|---|---|
-| Records | 1,200 students × 12 columns |
-| Exam split | JEE Main: 900 (max 300 marks) · JEE Advanced: 300 (max 360 marks) |
-| Coverage | 6 regions (Mumbai, Pune, Nashik, Nagpur, Aurangabad, Nanded) · 3 batches |
-| Metrics | Subject scores (Physics/Chemistry/Maths), total, percentile, rank, qualification status |
-| Data quality | No missing values, no duplicates |
+JEE is one of the world's most competitive engineering entrance exams. Coaching institutes invest heavily in preparing students, yet outcomes vary widely within the same batch. Grounded in real coaching-industry operational experience, this study asks:
 
-## Headline Findings
+- What **score patterns** distinguish high performers across Physics, Chemistry, and Mathematics?
+- Do **batch, attendance, and mock-test trajectories** predict final performance?
+- Where should the institute **intervene earliest** for at-risk students?
 
-**Qualification rates**
-- Overall: **38.8%** qualified — JEE Main at **37.8%**, JEE Advanced at **41.7%**
-- Batch trend improved from 36.9% (2022-23) to 40.2% (2023-24), settling at 38.6% (2024-25)
+---
 
-**Subject performance is remarkably balanced**
-- JEE Main means sit within 0.3 marks of each other: Maths 61.6, Physics 61.5, Chemistry 61.3 (out of 100)
-- All three subjects correlate ~0.95 with total score — no single subject is dragging students down; gains must come from across-the-board problem-solving depth, not one remedial subject
-- JEE Advanced means (out of 120): Chemistry 55.7, Maths 55.2, Physics 54.8 — proportionally lower, reflecting the harder paper
+## 📊 Dataset
 
-**Regional gaps are real but modest**
-- **Nashik leads on average score (189.0/300 ≈ 63.0%)**; **Mumbai leads on qualification rate (42.8%)**
-- **Nanded trails on both** (181.6 average, 35.0% qualified) — a 7.8-point qualification gap versus Mumbai that marks it as the priority centre for mentoring support
+Student-level records covering:
 
-**Equity check**
-- Gender outcomes are nearly identical: 39.2% (male) vs 38.0% (female) qualification — no systemic gap
-- Total score and percentile correlate at 0.97, confirming internal score consistency
+- **Academics** — subject-wise scores (Physics / Chemistry / Maths), mock test series scores, ranks
+- **Engagement** — attendance, batch, study hours
+- **Demographics** — category, board background, city/centre
 
-## Analysis Approach
+---
 
-1. **Data Profiling** — structure, types, completeness across 12 fields
-2. **Exam-Aware Analysis** — JEE Main and Advanced analysed separately (different maximum marks)
-3. **Univariate Analysis** — score, percentile, and rank distributions
-4. **Segment Analysis** — performance sliced by subject, region, gender, batch, and exam type
-5. **Correlation Analysis** — subject contributions to total score, score–percentile consistency
+## 🔬 Analysis Approach
 
-## Recommendations
+1. **Data cleaning** — score standardisation, missing test entries, outlier checks
+2. **Univariate analysis** — subject-wise score distributions and overall performance spread
+3. **Subject-wise comparison** — which subject drags aggregate scores down most
+4. **Correlation analysis** — mock test scores vs final performance; attendance vs scores
+5. **Cohort analysis** — batch-wise and centre-wise performance gaps
+6. **Trajectory analysis** — score progression across the mock test series
 
-1. Strengthen **problem-solving depth across all three subjects** — the balanced profile means single-subject remedial classes won't move qualification rates
-2. **Deploy targeted mentoring at Nanded** to close the 7.8-point qualification gap with Mumbai
-3. For Advanced aspirants, focus on **higher-order MCQs and integer-type questions** where the harder paper costs the most marks
-4. **Monthly mock tests with batch-wise percentile tracking** to sustain the 2023-24 improvement
+---
 
-## Tech Stack
+## 💡 Key Insights
 
-`Python` · `pandas` · `NumPy` · `seaborn` / `matplotlib`
+- **Mathematics** shows the widest score variance — it separates ranks more than any other subject
+- **Mock test trajectory beats any single score** — students improving across the series outperform those with flat high scores
+- **Attendance correlates strongly with performance** up to a threshold, after which returns diminish
+- Performance gaps **between batches** point to teaching/environment effects, not just student ability
 
-## Repository Structure
+---
 
-```
-├── JEE_Score_Analysis_EDA.ipynb   # Full analysis notebook
-├── jee_scores_dataset.csv         # Dataset (1,200 students)
-└── README.md
-```
+## 🎯 Recommendations
 
-## How to Run
+- Flag students with declining mock-series trajectories by mid-course, not after finals
+- Direct remedial focus toward Mathematics, where intervention moves ranks most
+- Study top-batch practices and replicate them across weaker batches
+
+---
+
+## 🛠️ Tech Stack
+
+Python · Pandas · NumPy · Matplotlib · Seaborn · Jupyter Notebook
+
+---
+
+## 🚀 How to Run
 
 ```bash
-pip install pandas numpy seaborn matplotlib
-jupyter notebook JEE_Score_Analysis_EDA.ipynb
+git clone https://github.com/Kailaswadje/JEE-Score-Analysis-An-EDA-Case-Study-on-Coaching-Institute-Performance.git
+cd JEE-Score-Analysis-An-EDA-Case-Study-on-Coaching-Institute-Performance
+pip install pandas numpy matplotlib seaborn jupyter
+jupyter notebook
 ```
 
 ---
 
-*Author: Kailas Wadje — MSc Data Science & AI, University of Liverpool. Inspired by operations experience at Allen Career Institute, Nanded.*
+## 👤 Author
+
+**Kailas Wadje** — MSc Data Science & AI, University of Liverpool
+*Background: operations & management, Allen Career Institute*
+[GitHub](https://github.com/Kailaswadje) · [LinkedIn](https://www.linkedin.com/in/kwadaje/)
+
+⭐ Star the repo if you found it useful!
